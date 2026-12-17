@@ -7,9 +7,7 @@ plugins {
 android {
     namespace = "com.example.myfirebase"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
+        version = release(37)
     }
 
     defaultConfig {
@@ -47,6 +45,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+
+    implementation("androidx.compose.material:material-icons-extended")
     //firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.firestore)
