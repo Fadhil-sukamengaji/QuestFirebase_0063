@@ -51,14 +51,14 @@ class FirebaseRepositorySiswa : RepositorySiswa {
             val query = collection.whereEqualTo("id", id).get().await()
             query.documents.firstOrNull()?.let { doc ->
                 Siswa(
-                    id = doc.getLong("id") ?: 0L,
+                    id = doc.getLong("id")?.toLong() ?: 0,
                     nama = doc.getString("nama") ?: "",
                     alamat = doc.getString("alamat") ?: "",
                     telpon = doc.getString("telpon") ?: ""
                 )
             }
         } catch (e: Exception) {
-            println("Gagal baca data: ${e.message}")
+            println("Gagal baca data siswa : ${e.message}")
             null
         }
     }
@@ -67,7 +67,7 @@ class FirebaseRepositorySiswa : RepositorySiswa {
         val docQuery = collection.whereEqualTo("id", id).get().await()
         val docId = docQuery.documents.firstOrNull()?.id ?: return
         collection.document(docId).set(
-            hashMapOf(
+            mapOf(
                 "id" to siswa.id,
                 "nama" to siswa.nama,
                 "alamat" to siswa.alamat,
